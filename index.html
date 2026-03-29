@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Stream</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://sdk.scdn.co/spotify-player.js"></script>
+  </head>
+  <body class="spotify-body">
+    <div class="spotify-shell">
+      <header class="top-nav">
+        <div class="top-nav-left">
+          <a href="#" class="brand-logo" id="navBrand" aria-label="Trang chủ — MusicStreaming">
+            <img
+              class="brand-logo-img"
+              src="img/16352089_v940-mynt-20.jpg"
+              width="40"
+              height="40"
+              alt=""
+              decoding="async"
+            />
+            <span class="brand-logo-text">MusicStreaming</span>
+          </a>
+          <button type="button" class="top-nav-icon-btn" id="navHome" title="Trang chủ" aria-label="Trang chủ">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z" />
+            </svg>
+          </button>
+          <label class="top-search" for="searchInput">
+            <svg class="top-search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Bạn muốn nghe gì?"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+        <div class="top-nav-right">
+          <span id="userLabel" class="top-user-label hidden"></span>
+          <button type="button" id="btnUserAvatar" class="user-avatar-btn hidden" aria-label="Tài khoản"></button>
+          <button type="button" id="btnSpotifyLogin" class="btn-spotify-signup">Đăng nhập</button>
+          <button type="button" id="btnLogout" class="btn-spotify-outline hidden">Đăng xuất</button>
+        </div>
+      </header>
+
+      <div class="layout-main">
+        <aside class="library-sidebar" aria-label="Thư viện">
+          <div class="lib-header">
+            <h2 class="lib-title">Thư viện của bạn</h2>
+            <div class="lib-header-actions">
+              <button type="button" class="lib-icon-btn" disabled title="Tạo playlist" aria-label="Tạo">+</button>
+              <button type="button" class="lib-icon-btn" disabled title="Mở rộng" aria-label="Mở rộng">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="lib-filter">
+            <span class="lib-pill">Danh sách phát</span>
+          </div>
+          <div class="lib-toolbar">
+            <button type="button" class="lib-icon-btn lib-search-mini" disabled aria-label="Tìm trong thư viện">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="10" cy="10" r="7" />
+                <path d="M16 16l4 4" />
+              </svg>
+            </button>
+            <span class="lib-sort">Gần đây</span>
+            <button type="button" class="lib-icon-btn" disabled aria-label="Sắp xếp">≡</button>
+          </div>
+          <nav class="lib-list">
+            <button type="button" class="lib-item is-active" id="sidebarHome" data-tab="all">
+              <span class="lib-thumb lib-thumb-search">⌕</span>
+              <span class="lib-item-meta">
+                <span class="lib-item-title">Tìm kiếm &amp; gợi ý</span>
+                <span class="lib-item-sub">Playlist • MusicStream</span>
+              </span>
+            </button>
+            <button type="button" class="lib-item" id="sidebarLiked" data-tab="fav">
+              <span class="lib-thumb lib-thumb-liked">♥</span>
+              <span class="lib-item-meta">
+                <span class="lib-item-title">Bài đã thích</span>
+                <span class="lib-item-sub">Playlist • Spotify</span>
+              </span>
+            </button>
+            <button type="button" class="lib-item" id="sidebarTop" data-tab="top">
+              <span class="lib-thumb lib-thumb-top">⌁</span>
+              <span class="lib-item-meta">
+                <span class="lib-item-title">Top bài của bạn</span>
+                <span class="lib-item-sub">Playlist • Dài hạn</span>
+              </span>
+            </button>
+          </nav>
+        </aside>
+
+        <main class="main-panel">
+          <div id="globalError" class="spotify-alert hidden" role="alert"></div>
+
+          <div class="panel-pills">
+            <button type="button" class="panel-pill is-active" data-pill="all">Tất cả</button>
+            <button type="button" class="panel-pill" data-pill="music">Nhạc</button>
+            <button type="button" class="panel-pill panel-pill-dim" disabled>Podcast</button>
+          </div>
+
+          <section class="panel-section" id="sectionAll">
+            <div class="panel-section-head">
+              <h2 class="panel-h2" id="panelBrowseTitle">Khám phá</h2>
+              <button type="button" class="panel-show-all" id="btnBrowseShowAll" tabindex="-1" disabled>Hiện tất cả</button>
+            </div>
+
+            <p id="browseHomeLoginHint" class="panel-hint browse-home-login hidden">
+              Cần login để nghe nhạc và tối ưu hóa trải nghiệm
+            </p>
+            <div id="panelAllMain" class="panel-all-main">
+              <div id="browseHome" class="browse-home" aria-label="Trang chủ — gợi ý"></div>
+
+              <div class="search-results-wrap">
+                <div class="panel-section-head search-results-head">
+                  <h3 class="panel-h3" id="searchResultsTitle">Gợi ý theo từ khóa</h3>
+                </div>
+                <div id="songListAll" class="song-grid song-grid--search"></div>
+                <p id="emptyAll" class="spotify-empty hidden">Đăng nhập và tìm bài, hoặc để trống ô tìm để xem gợi ý.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section hidden" id="sectionTop">
+            <div class="panel-section-head">
+              <h2 class="panel-h2">Top bài hát</h2>
+              <button type="button" class="panel-show-all" tabindex="-1">Hiện tất cả</button>
+            </div>
+            <p id="hintTop" class="panel-hint">Theo thói quen nghe dài hạn</p>
+            <div id="songListTop" class="song-grid"></div>
+            <p id="emptyTop" class="spotify-empty hidden">Chưa có dữ liệu top.</p>
+          </section>
+
+          <section class="panel-section hidden" id="sectionFav">
+            <div class="panel-section-head">
+              <h2 class="panel-h2">Bài đã lưu</h2>
+              <button type="button" class="panel-show-all" tabindex="-1">Hiện tất cả</button>
+            </div>
+            <div id="songListFav" class="song-grid"></div>
+            <p id="emptyFav" class="spotify-empty hidden">Chưa có bài trong thư viện.</p>
+          </section>
+        </main>
+      </div>
+
+      <footer id="nowPlayingBar" class="spotify-player-bar hidden" hidden>
+        <div class="np-inner">
+          <div class="np-section np-left">
+            <div class="np-art-wrap">
+              <img id="npAlbumArt" class="np-thumb" alt="" width="56" height="56" hidden />
+              <div id="npArtPlaceholder" class="np-thumb np-thumb-placeholder" aria-hidden="true">♪</div>
+            </div>
+            <div class="np-text">
+              <div id="nowPlayingTitle" class="np-title"></div>
+              <div id="nowPlayingArtist" class="np-artist"></div>
+            </div>
+            <button type="button" id="btnNpAdd" class="np-icon-round" aria-label="Lưu vào thư viện" title="Lưu vào thư viện">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="np-section np-center">
+            <div class="np-transport" aria-label="Điều khiển phát">
+              <button type="button" id="btnShuffle" class="np-btn np-btn-ghost" aria-label="Trộn bài" title="Trộn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 3h5v5M4 20l16-17M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                </svg>
+              </button>
+              <button type="button" id="btnPrev" class="np-btn np-btn-ghost" aria-label="Bài trước" title="Bài trước">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z"/></svg>
+              </button>
+              <button type="button" id="btnTogglePlay" class="np-btn np-btn-play" aria-label="Phát" title="Phát">
+                <span id="npPlayPauseIcon" class="np-play-pause-inner">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" data-icon="play" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </button>
+              <button type="button" id="btnNext" class="np-btn np-btn-ghost" aria-label="Bài sau" title="Bài sau">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <g transform="translate(24 0) scale(-1 1)">
+                    <path d="M6 6h2v12H6V6zm3.5 6l8.5 6V6l-8.5 6z" />
+                  </g>
+                </svg>
+              </button>
+              <button type="button" id="btnRepeat" class="np-btn np-btn-ghost" aria-label="Lặp lại" title="Lặp: tắt / danh sách / một bài">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3" />
+                </svg>
+              </button>
+            </div>
+            <div class="np-scrub">
+              <span id="timeCurrent" class="np-time">0:00</span>
+              <div class="np-scrub-wrap">
+                <input type="range" id="progressRange" min="0" max="1000" value="0" step="1" aria-label="Tiến trình phát" />
+              </div>
+              <span id="timeTotal" class="np-time">0:00</span>
+            </div>
+          </div>
+
+          <div class="np-section np-right">
+            <button type="button" class="np-btn np-btn-ghost np-btn-disabled" disabled aria-label="Lyrics" title="Lyrics">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 2a6 6 0 016 6v6H8v-4.5a1.5 1.5 0 00-3 0V14H2V8a6 6 0 016-6z"/></svg>
+            </button>
+            <button type="button" class="np-btn np-btn-ghost np-btn-disabled" disabled aria-label="Hàng chờ" title="Hàng chờ">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 3h12v2H2V3zm0 4h12v2H2V7zm0 4h8v2H2v-2z"/></svg>
+            </button>
+            <div class="np-vol" title="Âm lượng">
+              <svg class="np-speaker-ico" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 2L4 5H2v6h2l4 3V2zm1.5 3.5a2 2 0 010 5v-1.5a.5.5 0 010-2V5.5zm3-1a4 4 0 010 7v-1.5a2.5 2.5 0 000-4V4.5z"/>
+              </svg>
+              <input type="range" id="volumeRange" min="0" max="100" value="85" aria-label="Âm lượng" />
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="trackDetailModal" class="track-detail-modal hidden" role="dialog" aria-modal="true" aria-labelledby="trackDetailTitle">
+      <button type="button" class="track-detail-backdrop" id="trackDetailBackdrop" tabindex="-1" aria-label="Đóng"></button>
+      <div class="track-detail-panel">
+        <button type="button" class="track-detail-close" id="trackDetailClose" aria-label="Đóng">×</button>
+        <div class="track-detail-header">
+          <div class="track-detail-art-wrap">
+            <img id="trackDetailArt" class="track-detail-art-img" alt="" width="200" height="200" hidden />
+            <div id="trackDetailArtPh" class="track-detail-art-ph" aria-hidden="true">♪</div>
+          </div>
+          <div class="track-detail-meta">
+            <h2 id="trackDetailTitle" class="track-detail-title">—</h2>
+            <p id="trackDetailArtist" class="track-detail-artist">—</p>
+            <p id="trackDetailAlbum" class="track-detail-album hidden"></p>
+            <p id="trackDetailDuration" class="track-detail-duration hidden"></p>
+            <div class="track-detail-actions">
+              <button type="button" class="track-detail-play" id="trackDetailPlay">Phát</button>
+              <button type="button" class="track-detail-fav" id="trackDetailFav" aria-label="Lưu vào thư viện">♡</button>
+            </div>
+          </div>
+        </div>
+        <section class="track-detail-rec-section" aria-label="Gợi ý">
+          <h3 class="track-detail-rec-heading">Recommended</h3>
+          <p id="trackDetailRecLoading" class="track-detail-rec-hint">Đang tải gợi ý…</p>
+          <p id="trackDetailRecError" class="track-detail-rec-hint hidden" role="alert"></p>
+          <div id="trackDetailRecs" class="song-grid track-detail-rec-grid"></div>
+        </section>
+      </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/spotify.js"></script>
+    <script src="js/web-player.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
